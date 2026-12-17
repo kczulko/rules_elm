@@ -25,7 +25,7 @@ ELM_VERSIONS = {
             ],
         },
         "x86_64-darwin": {
-            "sha256": "bcfbec1ee85bf87e29da23ea6cb597caa4613b74df77b4a3a40d881df1fa0411",
+            "sha256": "4a9c5578e53c4feb55b91c8ee9a0f46da9913414c6303d1c55add0d3abcd9921",
             "url": "https://github.com/elm/compiler/releases/download/{0}/elm-{0}-mac-x64.gz".format(SUPPORTED_ELM_VERSION),
             "compatible_with": [
                 "@platforms//os:macos",
