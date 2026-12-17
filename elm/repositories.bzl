@@ -33,7 +33,7 @@ ELM_VERSIONS = {
             ],
         },
         "aarch64-darwin": {
-            "sha256": "8b02a7fac1643b39acb87ae2a8e10f0f1534fe61940ca08ab17dfc2ac98115c2",
+            "sha256": "a426e47d14cba0588aa81475adc32ba24bbf045209d0c560d0a89a5c4f3c34d0",
             "url": "https://github.com/elm/compiler/releases/download/{0}/elm-{0}-mac-arm.gz".format(SUPPORTED_ELM_VERSION),
             "compatible_with": [
                 "@platforms//os:macos",
