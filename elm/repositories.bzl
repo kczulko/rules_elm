@@ -17,7 +17,7 @@ ELM_VERSIONS = {
             ],
         },
         "aarch64-linux": {
-            "sha256": "a2bb23e8af8c9874ed1f700fdba4d25636699313dff04695598c41055028c8f2",
+            "sha256": "4d22c4d10f89e482d3554b7af4f6527f8a05e4d82648a07b23f1f211495b5d24",
             "url": "https://github.com/elm/compiler/releases/download/{0}/elm-{0}-linux-arm.gz".format(SUPPORTED_ELM_VERSION),
             "compatible_with": [
                 "@platforms//os:linux",
