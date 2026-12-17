@@ -21,8 +21,7 @@ var app = require(process.argv[2]).Elm.RulesElmMainTestsExecutor.init({
     flags: 0,
 })
 
-app.ports.elmTestPort__send.subscribe(function(msg) {
-    response = JSON.parse(msg)
+app.ports.elmTestPort__send.subscribe(function(response) {
     switch (response.type) {
         case "BEGIN":
             break
@@ -51,7 +50,3 @@ app.ports.elmTestPort__send.subscribe(function(msg) {
     }
 })
 
-app.ports.elmTestPort__receive.send({
-    "type": "TEST",
-    "index": -1,
-})
