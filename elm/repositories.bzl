@@ -4,12 +4,12 @@ load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
 def _http_archive_maybe(**kwargs):
     maybe(_http_archive, **kwargs)
 
-SUPPORTED_ELM_VERSION = "0.19.2"
+SUPPORTED_ELM_VERSION = "0.19.3"
 
 ELM_VERSIONS = {
     SUPPORTED_ELM_VERSION: {
         "x86_64-linux": {
-            "sha256": "66320d27701654fa11bd0e8d84bdf9829694d5770c8dcee2dede6160fad58737",
+            "sha256": "d11702b31577ed8b720b9d81c52c8a19a52b72b1fcfadef0fcad92f21798c58a",
             "url": "https://github.com/elm/compiler/releases/download/{0}/elm-{0}-linux-x64.gz".format(SUPPORTED_ELM_VERSION),
             "compatible_with": [
                 "@platforms//os:linux",
@@ -17,7 +17,7 @@ ELM_VERSIONS = {
             ],
         },
         "aarch64-linux": {
-            "sha256": "a2bb23e8af8c9874ed1f700fdba4d25636699313dff04695598c41055028c8f5",
+            "sha256": "4d22c4d10f89e482d3554b7af4f6527f8a05e4d82648a07b23f1f211495b5d24",
             "url": "https://github.com/elm/compiler/releases/download/{0}/elm-{0}-linux-arm.gz".format(SUPPORTED_ELM_VERSION),
             "compatible_with": [
                 "@platforms//os:linux",
@@ -25,7 +25,7 @@ ELM_VERSIONS = {
             ],
         },
         "x86_64-darwin": {
-            "sha256": "bcfbec1ee85bf87e29da23ea6cb597caa4613b74df77b4a3a40d881df1fa0410",
+            "sha256": "4a9c5578e53c4feb55b91c8ee9a0f46da9913414c6303d1c55add0d3abcd9921",
             "url": "https://github.com/elm/compiler/releases/download/{0}/elm-{0}-mac-x64.gz".format(SUPPORTED_ELM_VERSION),
             "compatible_with": [
                 "@platforms//os:macos",
@@ -33,7 +33,7 @@ ELM_VERSIONS = {
             ],
         },
         "aarch64-darwin": {
-            "sha256": "8b02a7fac1643b39acb87ae2a8e10f0f1534fe61940ca08ab17dfc2ac98115c8",
+            "sha256": "a426e47d14cba0588aa81475adc32ba24bbf045209d0c560d0a89a5c4f3c34d0",
             "url": "https://github.com/elm/compiler/releases/download/{0}/elm-{0}-mac-arm.gz".format(SUPPORTED_ELM_VERSION),
             "compatible_with": [
                 "@platforms//os:macos",
@@ -133,9 +133,9 @@ elm_library(
     strip_import_prefix = "elm/src",
     visibility = ["//visibility:public"],
 )""",
-        sha256 = "c8f78d5c947cf3daf8208d207a3ceef39810c16fb89fd3a06a285792d09f6d3f",
-        strip_prefix = "node-test-runner-0.19.2-0",
-        urls = ["https://github.com/rtfeldman/node-test-runner/archive/refs/tags/0.19.2-0.tar.gz"],
+        sha256 = "613d80c5f17b2720457838c1c97240d46766d04cba14a825d58764f512d8ce6d",
+        strip_prefix = "node-test-runner-0.19.3-0",
+        urls = ["https://github.com/rtfeldman/node-test-runner/archive/refs/tags/0.19.3-0.tar.gz"],
     )
 
     elm_compilers_toolchain_repo_name = "elm_compiler_toolchains"

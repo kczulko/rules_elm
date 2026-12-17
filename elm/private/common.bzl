@@ -37,7 +37,7 @@ def do_elm_make(
         """{
     "type": "application",
     "dependencies": {"direct": %s, "indirect": {}},
-    "elm-version": "0.19.2",
+    "elm-version": "0.19.3",
     "source-directories": %s,
     "test-dependencies": {"direct": {}, "indirect": {}}
 }""" %

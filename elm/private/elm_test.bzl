@@ -39,6 +39,9 @@ def _elm_test_impl(ctx):
         ],
         use_default_shell_env = True,
         inputs = ctx.files._generate_test_main + [tests_found_file],
+        tools = [
+            ctx.executable._generate_test_main
+        ],
         outputs = [main_file],
     )
 

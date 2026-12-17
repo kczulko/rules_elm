@@ -3,6 +3,7 @@ query --deleted_packages=examples/elm-binary,examples/elm-binary/nix-toolchains,
 
 common --@protobuf//bazel/toolchains:prefer_prebuilt_protoc
 common --module_mirrors=https://bcr.cloudflaremirrors.com
+common --repo_env=DO_NOT_TRACK=1
 
 build:ci --test_output=all
 build:ci --disk_cache=~/.bazel-disk-cache
