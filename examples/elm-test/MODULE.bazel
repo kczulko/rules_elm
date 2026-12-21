@@ -36,9 +36,9 @@ elm.repository(
 )
 elm.repository(
     name = "elm_package_elm_virtual_dom",
-    sha256 = "cf87286ed5d1b31aaf99c6a3368ccd340d1356b1973f1afe5f668c47e22b3b60",
-    strip_prefix = "virtual-dom-1.0.2",
-    urls = ["https://github.com/elm/virtual-dom/archive/1.0.2.tar.gz"],
+    sha256 = "b9286ab9f521764d56ddb113c53f9ea106ba40c562d439495323527e7e249c9e",
+    strip_prefix = "virtual-dom-1.0.6",
+    urls = ["https://github.com/elm/virtual-dom/archive/1.0.6.tar.gz"],
 )
 elm.repository(
     name = "elm_package_elm_random",
