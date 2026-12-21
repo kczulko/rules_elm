@@ -5,9 +5,6 @@ const args = process.argv.slice(2);
 const fileToExamine = args[0];
 const fileToCreate = args[1]
 
-console.log(fileToExamine)
-console.log(fileToCreate)
-
 /**
  * Reads a file in chunks as a synchronous Generator<Buffer, void>.
  * @param {string} filepath
