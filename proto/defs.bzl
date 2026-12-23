@@ -1,7 +1,6 @@
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@protobuf//bazel/common:proto_common.bzl", "proto_common")
 load("@protobuf//bazel/common:proto_info.bzl", "ProtoInfo")
-load("@protobuf//bazel/private:toolchain_helpers.bzl", "toolchains")
 load(
     "//elm/private:providers.bzl",
     _ElmLibrary = "ElmLibrary",
@@ -22,7 +21,7 @@ def _well_known_proto(direct_srcs, well_known_protos):
 
 def _elm_proto_aspect_impl(target, ctx):
 
-    proto_lang_toolchain_info = toolchains.find_toolchain(ctx, "_aspect_proto_toolchain", Label(ELM_PROTO_TOOLCHAIN))
+    proto_lang_toolchain_info = ctx.toolchains[ELM_PROTO_TOOLCHAIN].proto# toolchains.find_toolchain(ctx, "_aspect_proto_toolchain", Label(ELM_PROTO_TOOLCHAIN))
     proto_info = target[ProtoInfo]
 
     additional_args = ctx.actions.args()
@@ -79,11 +78,7 @@ _elm_proto_aspect = aspect(
         "_well_known_protos": attr.label(
             default = "@protobuf//:well_known_protos"
         )
-    } | toolchains.if_legacy_toolchain({
-        "_aspect_proto_toolchain": attr.label(
-            default = ":default_elm_proto_toolchain",
-        ),
-    }),
+    },
     attr_aspects = ["deps"],
     required_providers = [ProtoInfo],
     provides = [_ElmLibrary],
