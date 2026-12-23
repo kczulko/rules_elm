@@ -1,5 +1,4 @@
 load("@protobuf//bazel/common:proto_common.bzl", "proto_common")
-load("@protobuf//bazel/private:toolchain_helpers.bzl", "toolchains")
 load("@rules_elm//proto:defs.bzl", "ELM_PROTO_TOOLCHAIN")
 load(
     "@rules_elm//elm/private:providers.bzl",
@@ -10,10 +9,7 @@ _PROTOBUF_TOOLCHAIN_TYPE = "@protobuf//bazel/private:proto_toolchain_type"
 
 def _elm_proto_toolchain_impl(ctx):
 
-    if ctx.attr.proto_compiler:
-        proto_compiler = ctx.attr.proto_compiler.files_to_run
-    else:
-        proto_compiler = toolchains.find_toolchain(ctx, "_default_proto_compiler", Label(_PROTOBUF_TOOLCHAIN_TYPE)).proto_compiler
+    proto_compiler = ctx.toolchains[_PROTOBUF_TOOLCHAIN_TYPE].proto.proto_compiler
 
     proto_lang_toolchain = proto_common.ProtoLangToolchainInfo(
         out_replacement_format_flag = ctx.attr.out_replacement_format_flag,
@@ -50,21 +46,10 @@ elm_proto_toolchain = rule(
             allow_files = True,
             default = "@rules_elm//tools/protoc-gen-elm:bin",
         ),
-        "proto_compiler": attr.label(
-            cfg = "exec",
-            executable = True,
-            allow_files = True,
-        ),
         "protoc_opts": attr.string_list(),
         "deps": attr.label_list(
             default = [],
             providers = [_ElmLibrary]
-        ),
-        "_default_proto_compiler": attr.label(
-            cfg = "exec",
-            executable = True,
-            allow_files = True,
-            default = configuration_field(fragment = "proto", name = "proto_compiler"),
         ),
     },
     toolchains = [_PROTOBUF_TOOLCHAIN_TYPE],
